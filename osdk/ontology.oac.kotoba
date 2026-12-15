@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2133
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.envproisco2133.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2133")
+  (:iri-base "https://itonami.cloud/ns/envpro-isco-2133#")
+
+  (class :envpro-isco-2133/EnvironmentalMonitoringStation
+    (:extends [:kotoba/Resource])
+    (:implements [:envpro-isco-2133/DomainGovernedArtifact])
+    (:primary-key :envpro-isco-2133/entityId)
+    (:required [:envpro-isco-2133/entityId :envpro-isco-2133/stationCode :envpro-isco-2133/latitude :envpro-isco-2133/longitude :envpro-isco-2133/commissionDate :envpro-isco-2133/isActive])
+    (:invariant "Every state transition must produce an immutable AuditLedgerEntry; no proposal may bypass governor verification.")
+    (:meaning "Independent verificator that validates advisor proposals against governance rules and maintains the append-only audit ledger."))
+
+  (class :envpro-isco-2133/ContaminationAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:envpro-isco-2133/DomainGovernedArtifact])
+    (:primary-key :envpro-isco-2133/entityId)
+    (:required [:envpro-isco-2133/entityId :envpro-isco-2133/assessmentDate :envpro-isco-2133/severityLevel :envpro-isco-2133/contaminantType :envpro-isco-2133/riskScore :envpro-isco-2133/isEscalated])
+    (:invariant "All advisor actions must be submitted through the governor; direct state mutation is prohibited.")
+    (:meaning "Proposer of environmental operations including data analysis, report drafting, risk flagging, and equipment requests."))
+
+  (class :envpro-isco-2133/EnvironmentalReport
+    (:extends [:kotoba/Resource])
+    (:implements [:envpro-isco-2133/DomainGovernedArtifact])
+    (:primary-key :envpro-isco-2133/entityId)
+    (:required [:envpro-isco-2133/entityId :envpro-isco-2133/reportTitle :envpro-isco-2133/submissionDate :envpro-isco-2133/reviewStatus :envpro-isco-2133/pageCount :envpro-isco-2133/isPublicRelease])
+    (:invariant "Any ContaminationAssessment with isEscalated=true must have a corresponding AuditLedgerEntry with actionType=escalation.")
+    (:meaning "Mandatory escalation pathway triggered when contamination risk is flagged, ensuring immediate governance attention."))
+
+  (class :envpro-isco-2133/FieldEquipmentAllocation
+    (:extends [:kotoba/Resource])
+    (:implements [:envpro-isco-2133/DomainGovernedArtifact])
+    (:primary-key :envpro-isco-2133/entityId)
+    (:required [:envpro-isco-2133/entityId :envpro-isco-2133/equipmentType :envpro-isco-2133/allocationDate :envpro-isco-2133/quantity :envpro-isco-2133/deploymentSite :envpro-isco-2133/isCalibrated])
+    (:invariant "Entries once sealed (isImmutable=true) cannot be modified or deleted; ledger ordering is strictly by entryTimestamp.")
+    (:meaning "Immutable, append-only record of all governance decisions and state transitions for regulatory traceability."))
+
+  (class :envpro-isco-2133/RegulatoryComplianceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:envpro-isco-2133/DomainGovernedArtifact])
+    (:primary-key :envpro-isco-2133/entityId)
+    (:required [:envpro-isco-2133/entityId :envpro-isco-2133/regulationCode :envpro-isco-2133/complianceDate :envpro-isco-2133/complianceScore :envpro-isco-2133/violationCount :envpro-isco-2133/isCompliant])
+    (:invariant "All actionTypes and objectTypes must fall within the environmental protection domain; no occupational scope extension is permitted without b")
+    (:meaning "Defines the operational scope bounded by ISCO-08 code 2133 (Environmental Protection Professionals) for actor behavior constraints."))
+
+  (class :envpro-isco-2133/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:envpro-isco-2133/DomainGovernedArtifact])
+    (:primary-key :envpro-isco-2133/entityId)
+    (:required [:envpro-isco-2133/entityId :envpro-isco-2133/entryTimestamp :envpro-isco-2133/actorIdentity :envpro-isco-2133/actionType :envpro-isco-2133/payloadHash :envpro-isco-2133/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only immutable record in the itonami audit ledger capturing governance decisions, actor actions, and state transitions."))
+
+  (relation :envpro-isco-2133/stationMonitorsAssessment
+    (:from :envpro-isco-2133/EnvironmentalMonitoringStation)
+    (:to :envpro-isco-2133/ContaminationAssessment)
+    (:foreign-key :envpro-isco-2133/entityId))
+
+  (relation :envpro-isco-2133/assessmentFeedsReport
+    (:from :envpro-isco-2133/ContaminationAssessment)
+    (:to :envpro-isco-2133/EnvironmentalReport)
+    (:foreign-key :envpro-isco-2133/entityId))
+
+  (relation :envpro-isco-2133/reportVerifiesCompliance
+    (:from :envpro-isco-2133/EnvironmentalReport)
+    (:to :envpro-isco-2133/RegulatoryComplianceRecord)
+    (:foreign-key :envpro-isco-2133/entityId))
+
+  (relation :envpro-isco-2133/equipmentDeployedToStation
+    (:from :envpro-isco-2133/FieldEquipmentAllocation)
+    (:to :envpro-isco-2133/EnvironmentalMonitoringStation)
+    (:foreign-key :envpro-isco-2133/entityId))
+
+  (relation :envpro-isco-2133/ledgerRecordsGovernance
+    (:from :envpro-isco-2133/AuditLedgerEntry)
+    (:to :envpro-isco-2133/ContaminationAssessment)
+    (:foreign-key :envpro-isco-2133/entityId))
+
+  (action :envpro-isco-2133/analyze-monitoring-data
+    (:target :envpro-isco-2133/EnvironmentalMonitoringStation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger pipeline analysis over recorded environmental monitoring data from a station to detect anomalies or trends."))
+
+  (action :envpro-isco-2133/draft-assessment-report
+    (:target :envpro-isco-2133/EnvironmentalReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Prepare a new environmental assessment report for review based on linked contamination assessments."))
+
+  (action :envpro-isco-2133/flag-contamination-risk
+    (:target :envpro-isco-2133/ContaminationAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Surface a contamination or pollution risk finding on an assessment, always triggering mandatory escalation to the governor."))
+
+  (action :envpro-isco-2133/request-field-equipment
+    (:target :envpro-isco-2133/FieldEquipmentAllocation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose monitoring equipment allocation to a field station or assessment site."))
+
+  (action :envpro-isco-2133/verify-compliance-status
+    (:target :envpro-isco-2133/RegulatoryComplianceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a compliance verification check against applicable environmental regulations and record the result."))
+
+  (action :envpro-isco-2133/seal-audit-entry
+    (:target :envpro-isco-2133/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an audit ledger entry as immutable, preventing further modification and ensuring append-only integrity."))
+
+)
