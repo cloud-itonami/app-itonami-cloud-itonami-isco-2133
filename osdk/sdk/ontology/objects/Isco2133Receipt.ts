@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EnvironmentalMonitoringStation } from './EnvironmentalMonitoringStation.js';
-import type { EnvironmentalReport } from './EnvironmentalReport.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco2133SchemeEntry } from './Isco2133SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,40 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ContaminationAssessment {
+export namespace Isco2133Receipt {
   export type PropertyKeys =
-    | 'assessmentDate'
-    | 'contaminantType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEscalated'
-    | 'riskScore'
-    | 'severityLevel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assessments: $SingleLinkAccessor<AuditLedgerEntry>;
-    readonly monitoringStations: $SingleLinkAccessor<EnvironmentalMonitoringStation>;
-    readonly sourceAssessments: EnvironmentalReport.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2133SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContaminantType'
-     */
-    readonly contaminantType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,12 +58,6 @@ export namespace ContaminationAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -84,21 +70,39 @@ export namespace ContaminationAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'IsEscalated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEscalated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'ReceiptId'
      */
-    readonly riskScore: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,38 +115,44 @@ export namespace ContaminationAssessment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ContaminationAssessment, ContaminationAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2133Receipt, Isco2133Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ContaminationAssessment.Props = keyof ContaminationAssessment.Props,
-  > = $Osdk.Instance<ContaminationAssessment, OPTIONS, K>;
+    K extends keyof Isco2133Receipt.Props = keyof Isco2133Receipt.Props,
+  > = $Osdk.Instance<Isco2133Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ContaminationAssessment.Props = keyof ContaminationAssessment.Props,
+    K extends keyof Isco2133Receipt.Props = keyof Isco2133Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ContaminationAssessment extends $ObjectTypeDefinition {
+export interface Isco2133Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ContaminationAssessment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2133Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ContaminationAssessment.ObjectSet;
-    props: ContaminationAssessment.Props;
-    linksType: ContaminationAssessment.Links;
-    strictProps: ContaminationAssessment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ContaminationAssessment';
-    description: 'An assessment record documenting findings of contamination or pollution risk at a monitored site, including severity classification and recommended remediation.';
-    displayName: 'Contamination Assessment';
+    objectSet: Isco2133Receipt.ObjectSet;
+    props: Isco2133Receipt.Props;
+    linksType: Isco2133Receipt.Links;
+    strictProps: Isco2133Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2133Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2133.';
+    displayName: 'ISCO-2133 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,32 +160,24 @@ export interface ContaminationAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessments: $ObjectMetadata.Link<AuditLedgerEntry, false>;
-      monitoringStations: $ObjectMetadata.Link<EnvironmentalMonitoringStation, false>;
-      sourceAssessments: $ObjectMetadata.Link<EnvironmentalReport, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2133SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentDate'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContaminantType'
-       */
-      contaminantType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,12 +193,6 @@ export interface ContaminationAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -209,21 +205,39 @@ export interface ContaminationAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEscalated'
+       *   display name: 'OntologyVerificationState'
        */
-      isEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'ReceiptId'
        */
-      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,22 +250,28 @@ export interface ContaminationAssessment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ContaminationAssessment';
+    rid: 'ri.Isco2133Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ContaminationAssessment = {
+export const Isco2133Receipt = {
   type: 'object',
-  apiName: 'ContaminationAssessment',
+  apiName: 'Isco2133Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ContaminationAssessment',
+    rid: 'ri.Isco2133Receipt',
   },
-} satisfies ContaminationAssessment & { internalDoNotUseMetadata: { rid: string } } as ContaminationAssessment;
+} satisfies Isco2133Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2133Receipt;

@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { ContaminationAssessment } from './objects/ContaminationAssessment.js';
-export { EnvironmentalMonitoringStation } from './objects/EnvironmentalMonitoringStation.js';
-export { EnvironmentalReport } from './objects/EnvironmentalReport.js';
-export { FieldEquipmentAllocation } from './objects/FieldEquipmentAllocation.js';
-export { RegulatoryComplianceRecord } from './objects/RegulatoryComplianceRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2133ConceptNode } from './objects/Isco2133ConceptNode.js';
+export { Isco2133CrosswalkEdge } from './objects/Isco2133CrosswalkEdge.js';
+export { Isco2133Receipt } from './objects/Isco2133Receipt.js';
+export { Isco2133SchemeEntry } from './objects/Isco2133SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

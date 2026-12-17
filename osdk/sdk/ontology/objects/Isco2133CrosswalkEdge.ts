@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ContaminationAssessment } from './ContaminationAssessment.js';
-import type { FieldEquipmentAllocation } from './FieldEquipmentAllocation.js';
+import type { Isco2133ConceptNode } from './Isco2133ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EnvironmentalMonitoringStation {
+export namespace Isco2133CrosswalkEdge {
   export type PropertyKeys =
-    | 'commissionDate'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'latitude'
-    | 'longitude'
-    | 'stationCode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contaminationAssessments: ContaminationAssessment.ObjectSet;
-    readonly monitoringStations: $SingleLinkAccessor<FieldEquipmentAllocation>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2133ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommissionDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissionDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace EnvironmentalMonitoringStation {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace EnvironmentalMonitoringStation {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Latitude'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly latitude: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Longitude'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly longitude: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StationCode'
+     *   display name: 'TargetConceptCode'
      */
-    readonly stationCode: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,38 +124,35 @@ export namespace EnvironmentalMonitoringStation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<
-    EnvironmentalMonitoringStation,
-    EnvironmentalMonitoringStation.ObjectSet
-  > {}
+  export interface ObjectSet extends $ObjectSet<Isco2133CrosswalkEdge, Isco2133CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnvironmentalMonitoringStation.Props = keyof EnvironmentalMonitoringStation.Props,
-  > = $Osdk.Instance<EnvironmentalMonitoringStation, OPTIONS, K>;
+    K extends keyof Isco2133CrosswalkEdge.Props = keyof Isco2133CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2133CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnvironmentalMonitoringStation.Props = keyof EnvironmentalMonitoringStation.Props,
+    K extends keyof Isco2133CrosswalkEdge.Props = keyof Isco2133CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EnvironmentalMonitoringStation extends $ObjectTypeDefinition {
+export interface Isco2133CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EnvironmentalMonitoringStation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2133CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EnvironmentalMonitoringStation.ObjectSet;
-    props: EnvironmentalMonitoringStation.Props;
-    linksType: EnvironmentalMonitoringStation.Links;
-    strictProps: EnvironmentalMonitoringStation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EnvironmentalMonitoringStation';
-    description: 'A physical or virtual station that records environmental parameters such as air quality, water quality, soil composition, and noise levels.';
-    displayName: 'Environmental Monitoring Station';
+    objectSet: Isco2133CrosswalkEdge.ObjectSet;
+    props: Isco2133CrosswalkEdge.Props;
+    linksType: Isco2133CrosswalkEdge.Links;
+    strictProps: Isco2133CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2133CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2133 concepts to external registries.';
+    displayName: 'ISCO-2133 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -151,25 +160,30 @@ export interface EnvironmentalMonitoringStation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contaminationAssessments: $ObjectMetadata.Link<ContaminationAssessment, true>;
-      monitoringStations: $ObjectMetadata.Link<FieldEquipmentAllocation, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2133ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommissionDate'
+       *   display name: 'CanonicalTargetId'
        */
-      commissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface EnvironmentalMonitoringStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +217,33 @@ export interface EnvironmentalMonitoringStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Latitude'
+       *   display name: 'OntologyVerificationState'
        */
-      latitude: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Longitude'
+       *   display name: 'RepositoryAnchorId'
        */
-      longitude: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StationCode'
+       *   display name: 'TargetConceptCode'
        */
-      stationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,23 +257,21 @@ export interface EnvironmentalMonitoringStation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EnvironmentalMonitoringStation';
+    rid: 'ri.Isco2133CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EnvironmentalMonitoringStation = {
+export const Isco2133CrosswalkEdge = {
   type: 'object',
-  apiName: 'EnvironmentalMonitoringStation',
+  apiName: 'Isco2133CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EnvironmentalMonitoringStation',
+    rid: 'ri.Isco2133CrosswalkEdge',
   },
-} satisfies EnvironmentalMonitoringStation & {
-  internalDoNotUseMetadata: { rid: string };
-} as EnvironmentalMonitoringStation;
+} satisfies Isco2133CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2133CrosswalkEdge;
